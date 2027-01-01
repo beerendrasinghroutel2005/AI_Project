@@ -1,0 +1,233 @@
+C:\Users\beere\OneDrive\Documents\AI PROJECT FOR PRACTICAL (ye jo banaya ise run karo
++ Thought: Exploring the directory · 465ms
+$ Get-ChildItem -Force "C:\Users\beere\OneDrive\Documents\AI PROJECT FOR PRACTICAL"
+Directory: C:\Users\beere\OneDrive\Documents\AI PROJECT FOR PRACTICAL
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+dar--l        22-12-2026     22:25                .pytest_cache                                                        
+dar--l        22-12-2026     22:34                .streamlit                                                           
+dar--l        22-12-2026     22:25                config                                                               
+dar--l        22-12-2026     22:15                data                                                                 
+dar--l        22-12-2026     22:40                docs                                                                 
+…
+Click to expand
+$ Get-ChildItem -Force "C:\Users\beere\OneDrive\Documents\AI PROJECT FOR PRACTICAL" | Select-Object -ExpandProperty Name
+.pytest_cache
+.streamlit
+config
+data
+docs
+machine_learning
+models
+pages
+physics
+tests
+…
+Click to expand
++ Thought: Figuring out how to run the app · 617ms
+$ Get-Content -LiteralPath "C:\Users\beere\OneDrive\Documents\AI PROJECT FOR PRACTICAL\README.md" -TotalCount 120
+# Solid Rocket Motor Nozzle Performance Analysis and Prediction System
+
+A Python-based undergraduate Aerospace Engineering research application combining **first-principles compressible flow analysis** of an idealized solid rocket motor convergent-divergent (C-D) nozzle with **supervised machine-learning prediction** trained on a reproducible synthetic dataset generated from the physics model.
+
+> **Educational simulation only.** All data are simulated from ideal-gas governing equations. No propellant formulations, motor construction details, weapon optimization, or experimental motor measurements are included or implied.
+
+---
+
+## 1. Abstract
+
+…
+Click to expand
+$ Get-Content -LiteralPath "C:\Users\beere\OneDrive\Documents\AI PROJECT FOR PRACTICAL\requirements.txt"
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+matplotlib>=3.8
+plotly>=5.18
+scikit-learn>=1.4
+streamlit>=1.32
+joblib>=1.3
+pytest>=8.0
+$ Get-Content -LiteralPath "C:\Users\beere\OneDrive\Documents\AI PROJECT FOR PRACTICAL\app.py" -TotalCount 60
+import streamlit as st
+
+st.set_page_config(
+    page_title="Ideal C-D Nozzle Performance Analysis & ML Prediction",
+    page_icon="\u2699",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+from ui.common import apply_style
+…
+Click to expand
++ Thought: Running the Streamlit app · 6.3s
+$ python --version 2>&1 | Select-Object -First 2
+Python 3.14.3
+$ python -c "import streamlit, numpy, scipy, pandas, sklearn, joblib, plotly; print('ok')" 2>&1 | Select-Object -Last 5
+ok
++ Thought: Running the app · 8.3s
+$ $wd = "C:\Users\beere\OneDrive\Documents\AI PROJECT FOR PRACTICAL"; $p = Start-Process -FilePath python -ArgumentList @('-m','streamlit','run','app.py','--server.headless','true','--server.port','8501') -WorkingDirectory $wd -PassThru -WindowStyle Hidden; Start-Sleep -Seconds 6; $listening = Get-NetTCPConnection -LocalPort 8501 -State Listen -ErrorAction SilentlyContinue; if ($listening) { "RUNNING PID=$($p.Id) http://localhost:8501" } else { "NOT_LISTENING_YET PID=$($p.Id)" }
+RUNNING PID=9956 http://localhost:8501
++ Thought: Inspecting the project · 3.5s
+Running (PID 9956): http://localhost:8501
+Started with: python -m streamlit run app.py --server.headless true --server.port 8501 (from the project folder). Stop with Stop-Process -Id 9956 if needed.
+▣  Build · Big Pickle · 1m 10s
+isko window ka .exe file tool bna de bina kisi feature ko harm kare 
++ Thought: 359ms
+✓Explore Task — Explore project structure
+↳ 29 toolcalls · 1m 10s
+ctrl+x down view subagents
++ Thought: 9.2s
+$ python -m pip list 2>&1 | Select-String -Pattern "pyinstaller|nuitka|cx|auto-py|streamlit|pywin32|pillow"
+pillow                    12.1.1
+streamlit                 1.69.0
+$ python -c "import streamlit, sys, os; print(streamlit.__version__); print(sys.executable); print(os.path.dirname(streamlit.__file__))"
+1.69.0
+C:\Users\beere\AppData\Local\Python\pythoncore-3.14-64\python.exe
+C:\Users\beere\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\streamlit
++ Thought: 443ms
+# Todos
+[•] Check packaging tool availability (PyInstaller/pip) and disk space
+[ ] Design exe launcher that preserves all features and paths
+[ ] Create launcher script + build spec/script
+[ ] Build the .exe and place it in the project folder
+[ ] Run the .exe and verify the dashboard works (all pages/features)
+$ python -m pip install pyinstaller 2>&1 | Select-Object -Last 20
+Collecting pywin32-ctypes>=0.2.1 (from pyinstaller)
+  Downloading pywin32_ctypes-0.2.3-py3-none-any.whl.metadata (3.9 kB)
+Collecting setuptools>=42.0.0 (from pyinstaller)
+  Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Downloading pyinstaller-6.22.3-py3-none-win_amd64.whl (1.5 MB)
+   ---------------------------------------- 1.5/1.5 MB 6.6 MB/s  0:00:00
+Downloading pefile-2024.8.26-py3-none-any.whl (74 kB)
+Downloading pyinstaller_hooks_contrib-2026.11-py3-none-any.whl (469 kB)
+Downloading pywin32_ctypes-0.2.3-py3-none-any.whl (30 kB)
+Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+…
+Click to expand
+$ Get-PSDrive C | Select-Object Used,Free
+Used        Free
+        ----        ----
+117107404800 10118414336
++ Thought: 17.4s
+$ python -c "
+import inspect
+from streamlit.web import bootstrap
+print(inspect.signature(bootstrap.run))
+print(inspect.getsource(bootstrap.run)[:2500])
+"
+(main_script_path: 'str', is_hello: 'bool', args: 'list[str]', flag_options: 'dict[str, Any]', *, stop_immediately_for_testing: 'bool' = False) -> 'None'
+def run(
+    main_script_path: str,
+    is_hello: bool,
+    args: list[str],
+    flag_options: dict[str, Any],
+    *,
+    stop_immediately_for_testing: bool = False,
+) -> None:
+    """Run a script in a separate thread and start a server for the app.
+…
+Click to expand
+$ python -c "
+import inspect
+from streamlit.navigation import page
+print(inspect.getsource(page.Page.__init__))
+"
+@gather_metrics("Page", _positional_arg_offset=1)
+    def __init__(
+        self,
+        page: str | Path | Callable[[], None],
+        *,
+        title: str | None = None,
+        icon: str | None = None,
+        url_path: str | None = None,
+        default: bool = False,
+        visibility: Literal["visible", "hidden"] = "visible",
+…
+Click to expand
++ Thought: 527ms
+$ python -c "
+import inspect
+from streamlit.web import bootstrap
+print(inspect.getsource(bootstrap._fix_sys_path))
+"
+def _fix_sys_path(main_script_path: str) -> None:
+    """Add the script's folder to the sys path.
+
+    Python normally does this automatically, but since we exec the script
+    ourselves we need to do it instead.
+    """
+    sys.path.insert(0, os.path.dirname(main_script_path))
++ Thought: 1.3s
+$ $tmp = "C:\Users\beere\AppData\Local\Temp\opencode\pyi_test"; New-Item -ItemType Directory -Force -Path $tmp | Out-Null; Set-Content -LiteralPath "$tmp\probe.py" -Value "import sys, os`nprint('frozen=', getattr(sys,'frozen',False))`nprint('MEIPASS=', getattr(sys,'_MEIPASS',None))`nprint('file=', __file__)`nprint('exe=', sys.executable)`nfrom config import settings`nprint('settings_file=', settings.__file__)`nprint('PROJECT_ROOT=', settings.PROJECT_ROOT)`ninput('press enter')"; python -m PyInstaller --noconfirm --onefile --console --distpath "$tmp\dist" --workpath "$tmp\work" --specpath "$tmp" --add-data "C:\Users\beere\OneDrive\Documents\AI PROJECT FOR PRACTICAL\config;config" "$tmp\probe.py" 2>&1 | Select-Object -Last 8
+38140 INFO: Copying bootloader EXE to C:\Users\beere\AppData\Local\Temp\opencode\pyi_test\dist\probe.exe
+38348 INFO: Copying icon to EXE
+38453 INFO: Copying 0 resources to EXE
+38453 INFO: Embedding manifest in EXE
+38544 INFO: Appending PKG archive to EXE
+38644 INFO: Fixing EXE headers
+39240 INFO: Building EXE from EXE-00.toc completed successfully.
+39244 INFO: Build complete! The results are available in: C:\Users\beere\AppData\Local\Temp\opencode\pyi_test\dist
+$ & "C:\Users\beere\AppData\Local\Temp\opencode\pyi_test\dist\probe.exe" 2>&1
+frozen= True
+MEIPASS= C:\Users\beere\AppData\Local\Temp\_MEI00003de42
+file= C:\Users\beere\AppData\Local\Temp\_MEI00003de42\probe.py
+exe= C:\Users\beere\AppData\Local\Temp\opencode\pyi_test\dist\probe.exe
+settings_file= C:\Users\beere\AppData\Local\Temp\_MEI00003de42\config\settings.py
+PROJECT_ROOT= C:\Users\beere\AppData\Local\Temp\_MEI00003de42
+press enterprobe.exe : Traceback (most recent call last):
+At line:1 char:1
++ & "C:\Users\beere\AppData\Local\Temp\opencode\pyi_test\dist\probe.exe ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+…
+Click to expand
++ Thought: 5.8s
+$ Get-Content -LiteralPath "C:\Users\beere\OneDrive\Documents\AI PROJECT FOR PRACTICAL\.streamlit\config.toml"
+[theme]
+primaryColor = "#1f4e79"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f7fb"
+textColor = "#1c2b3a"
+font = "sans serif"
+$ python -c "
+import inspect
+from streamlit.config import _get_config_options
+opts = _get_config_options()
+print([k for k in opts if 'fileWatcher' in k or 'headless' in k or 'gatherUsage' in k])
+"
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    from streamlit.config import _get_config_options
+ImportError: cannot import name '_get_config_options' from 'streamlit.config' (C:\Users\beere\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\streamlit\config.py)
++ Thought: 257ms
+$ python -c "
+import pathlib
+p = pathlib.Path(r'C:\Users\beere\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\streamlit\config.py')
+t = p.read_text(encoding='utf-8')
+import re
+print(sorted(set(re.findall(r'\"(server\.(?:headless|fileWatcherType|port|address)|browser\.gatherUsageStats)\"', t))))
+"
+?:headless : The term '?:headless' is not recognized as the name of a cmdlet, function, script file, or operable 
+program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:6 char:43
++ print(sorted(set(re.findall(r'\"(server\.(?:headless|fileWatcherType| ...
++                                           ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (?:headless:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
++ Thought: 404ms
+✱Grep "fileWatcherType|headless|gatherUsageStats" in ~\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\streamlit\config.py 
+$ python -m streamlit config show | Select-String -Pattern "headless|fileWatcherType|gatherUsageStats"
+# fileWatcherType = "auto"
+# headless = false
+# `server.headless=True`, Streamlit will not show this prompt.
+# gatherUsageStats = true
++ Thought: 10.9s
+# Todos
+[✓] Check packaging tool availability (PyInstaller/pip) and disk space
+[✓] Design exe launcher that preserves all features and paths
+[•] Create launcher script + build spec/script
+[ ] Build the .exe and place it in the project folder
+[ ] Run the .exe and verify the dashboard works (all pages/features)

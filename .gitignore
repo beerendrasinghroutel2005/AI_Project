@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/secrets.toml
+*.pkl
+models/*.joblib
+data/generated/*.csv
+data/processed/*.csv
+.venv/
+venv/

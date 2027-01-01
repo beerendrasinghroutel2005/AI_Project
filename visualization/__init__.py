@@ -1,0 +1,1 @@
+"""Interactive scientific visualization package."""

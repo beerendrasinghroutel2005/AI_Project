@@ -1,0 +1,85 @@
+{
+  "random_seed": 42,
+  "test_size": 0.2,
+  "n_samples": 1200,
+  "n_train": 960,
+  "n_test": 240,
+  "cv_folds": 3,
+  "features": [
+    "gamma",
+    "gas_constant",
+    "p0_pa",
+    "t0_k",
+    "p_amb_pa",
+    "area_ratio_exit",
+    "contraction_ratio",
+    "pressure_ratio_p0_pa"
+  ],
+  "targets": [
+    "thrust_coefficient",
+    "specific_impulse_s",
+    "exit_mach",
+    "exit_pressure_ratio"
+  ],
+  "units": {
+    "gamma": "-",
+    "gas_constant": "J/(kg*K)",
+    "p0_pa": "Pa",
+    "t0_k": "K",
+    "p_amb_pa": "Pa",
+    "area_ratio_exit": "-",
+    "contraction_ratio": "-",
+    "pressure_ratio_p0_pa": "-",
+    "thrust_coefficient": "-",
+    "specific_impulse_s": "s",
+    "exit_mach": "-",
+    "exit_pressure_ratio": "-"
+  },
+  "feature_descriptions": {
+    "gamma": "Ratio of specific heats cp/cv; governs compressibility and critical ratios.",
+    "gas_constant": "Specific gas constant R in J/(kg*K); sets sound speed and c*.",
+    "p0_pa": "Chamber stagnation pressure in Pa; sets available pressure and thrust scale.",
+    "t0_k": "Chamber stagnation temperature in K; sets energy content and exhaust velocity.",
+    "p_amb_pa": "Ambient back pressure in Pa; determines pressure thrust term.",
+    "area_ratio_exit": "Exit-to-throat area ratio Ae/At; fixes exit Mach via the area-Mach relation.",
+    "contraction_ratio": "Inlet-to-throat area ratio Ac/At; geometric parameter (ideal choked targets are insensitive).",
+    "pressure_ratio_p0_pa": "Dimensionless nozzle pressure ratio P0/Pa; controls pressure thrust."
+  },
+  "target_descriptions": {
+    "thrust_coefficient": "Cf = F / (P0 * At), dimensionless thrust coefficient.",
+    "specific_impulse_s": "Isp = F / (mdot * g0), idealized specific impulse in seconds.",
+    "exit_mach": "Supersonic exit Mach number from Ae/At and gamma.",
+    "exit_pressure_ratio": "Pe/P0 from isentropic exit flow."
+  },
+  "domain": {
+    "gamma": [
+      1.2,
+      1.4
+    ],
+    "gas_constant": [
+      250.0,
+      350.0
+    ],
+    "p0_pa": [
+      500000.0,
+      5000000.0
+    ],
+    "t0_k": [
+      900.0,
+      2200.0
+    ],
+    "p_amb_pa": [
+      10000.0,
+      120000.0
+    ],
+    "area_ratio_exit": [
+      2.0,
+      12.0
+    ],
+    "contraction_ratio": [
+      2.0,
+      6.0
+    ]
+  },
+  "synthetic_data_notice": "Metrics reflect agreement with the physics simulator on synthetic data, not experimental accuracy."
+}
